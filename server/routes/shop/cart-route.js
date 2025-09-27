@@ -1,0 +1,15 @@
+const express = require('express')
+const {addToCart,
+  fetchCartItems,
+  deleteCartItem,
+  updateCartQuantity} = require('../../controllers/shop/cart-controler')
+
+
+const router = express.Router()
+
+router.post('/add',addToCart)
+router.get("/get/:userId",fetchCartItems)
+router.put('/update-cart',updateCartQuantity)
+router.delete('/:userId/:productId', deleteCartItem)
+
+module.exports = router
